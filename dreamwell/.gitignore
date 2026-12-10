@@ -1,0 +1,7 @@
+# secrets — never commit
+.env
+
+# generated audio and run artifacts
+results/audio/
+*.mp3
+*.wav
