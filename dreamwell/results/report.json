@@ -1,0 +1,170 @@
+{
+  "started_utc": "2026-12-11 09:49:41 UTC",
+  "cartesia_model": "sonic-3.5",
+  "voices": [
+    {
+      "id": "19f28c21-ae34-499f-b64a-f7b09cd9b516",
+      "name": "Karthik - Customer Assistant"
+    },
+    {
+      "id": "fb7d8d97-9730-4165-bd79-36b5ce61b5f2",
+      "name": "Janani - Calm Professional"
+    }
+  ],
+  "samples": {
+    "ta": "வணக்கம். இன்றைய விற்பனை அறிக்கையை காட்டு. நேற்றை விட இன்று வரவு எப்படி இருக்கிறது?",
+    "en": "Hello. Show me today's sales report. How does today's revenue compare with yesterday?",
+    "ta-en": "வணக்கம். இந்த மாதம் revenue எப்படி இருக்கு? Last week invoice எல்லாம் clear ஆகிவிட்டதா, or pending balance இன்னும் இருக்கா?"
+  },
+  "stt_modes": {
+    "multilingual": null,
+    "tamil": "ta",
+    "english": "en"
+  },
+  "rows": [
+    {
+      "sample": "ta",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "multilingual",
+      "similarity": 0.0,
+      "transcript": "",
+      "error": null
+    },
+    {
+      "sample": "ta",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "tamil",
+      "similarity": 1.0,
+      "transcript": "வணக்கம். இன்றைய விற்பனை அறிக்கையை காட்டு. நேற்றை விட இன்று வரவு எப்படி இருக்கிறது?",
+      "error": null
+    },
+    {
+      "sample": "ta",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "english",
+      "similarity": 0.0,
+      "transcript": "",
+      "error": null
+    },
+    {
+      "sample": "en",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "multilingual",
+      "similarity": 1.0,
+      "transcript": "Hello. Show me today's sales report. How does today's revenue compare with yesterday?",
+      "error": null
+    },
+    {
+      "sample": "en",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "tamil",
+      "similarity": 0.034,
+      "transcript": "ஹலோ, ஷோமி டுடேஸ் சேல்ஸ் ரிப்போர்ட்ட். Howடஸ் டுடேஸ் ரெவென்யூ கம்பேர் வித் yesterday?",
+      "error": null
+    },
+    {
+      "sample": "en",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "english",
+      "similarity": 1.0,
+      "transcript": "Hello. Show me today's sales report. How does today's revenue compare with yesterday?",
+      "error": null
+    },
+    {
+      "sample": "ta-en",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "multilingual",
+      "similarity": 0.219,
+      "transcript": "In the revenue last week invoice clear pending balance",
+      "error": null
+    },
+    {
+      "sample": "ta-en",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "tamil",
+      "similarity": 0.511,
+      "transcript": "வணக்கம். இந்த மாதம் ரெவென்யூ எப்படி இருக்கு? லாஸ்ட் வீக் இன்வைஸ் எல்லாம் கிளியர் ஆகிவிட்டதா? ஆர் பெண்டிங் பேலன்ஸ் இன்னும் இருக்கா?",
+      "error": null
+    },
+    {
+      "sample": "ta-en",
+      "voice": "Karthik - Customer Assistant",
+      "stt_mode": "english",
+      "similarity": 0.219,
+      "transcript": "In the revenue last week invoice clear pending balance",
+      "error": null
+    },
+    {
+      "sample": "ta",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "multilingual",
+      "similarity": 0.0,
+      "transcript": "",
+      "error": null
+    },
+    {
+      "sample": "ta",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "tamil",
+      "similarity": 0.967,
+      "transcript": "வணக்கம் இன்றைய விற்பனை அறிக்கையைக் காட்டு நேற்றை விட இன்று வரவு எப்படி இருக்கிறது",
+      "error": null
+    },
+    {
+      "sample": "ta",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "english",
+      "similarity": 0.0,
+      "transcript": "",
+      "error": null
+    },
+    {
+      "sample": "en",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "multilingual",
+      "similarity": 1.0,
+      "transcript": "Hello. Show me today's sales report. How does today's revenue compare with yesterday?",
+      "error": null
+    },
+    {
+      "sample": "en",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "tamil",
+      "similarity": 0.364,
+      "transcript": "Hello, ஷோமி டுடேஸ் சேல்ஸ் ரிப்போர்ட். Ho does today's revenue compare with yesterday?",
+      "error": null
+    },
+    {
+      "sample": "en",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "english",
+      "similarity": 1.0,
+      "transcript": "Hello. Show me today's sales report. How does today's revenue compare with yesterday?",
+      "error": null
+    },
+    {
+      "sample": "ta-en",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "multilingual",
+      "similarity": 0.219,
+      "transcript": "Revenue last week invoice clear pending balance",
+      "error": null
+    },
+    {
+      "sample": "ta-en",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "tamil",
+      "similarity": 0.511,
+      "transcript": "வணக்கம். இந்த மாதம் ரெவென்யூ எப்படி இருக்கு? லாஸ்ட் வீக் இன்வைஸ் எல்லாம் கிளியர் ஆகிவிட்டதா ஆர் பெண்டிங் பேலன்ஸ் இன்னும் இருக்கா?",
+      "error": null
+    },
+    {
+      "sample": "ta-en",
+      "voice": "Janani - Calm Professional",
+      "stt_mode": "english",
+      "similarity": 0.219,
+      "transcript": "Revenue last week invoice clear pending balance",
+      "error": null
+    }
+  ]
+}

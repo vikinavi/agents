@@ -137,21 +137,55 @@ def word_similarity(reference, hypothesis):
 # ------------------------------------------------------------------ vendors
 
 def cartesia_voices(key, limit):
-    status, body = http(
-        "GET", f"{CARTESIA_BASE}/voices",
-        headers={"X-API-Key": key, "Cartesia-Version": CARTESIA_VERSION},
-    )
-    if status != 200:
-        sys.exit(f"Cartesia /voices failed (HTTP {status}): {clip(body.decode('utf-8', 'replace'), 300)}")
-    data = json.loads(body)
-    voices = data.get("voices", data) if isinstance(data, dict) else data
-    tamil = [v for v in voices
-             if str(v.get("language", "")).lower() == "ta"
-             and v.get("is_public", True)
-             and v.get("status", "active") == "active"]
-    print(f"Cartesia catalog: {len(voices)} voices, {len(tamil)} public Tamil voices")
+    """Page through the Cartesia catalog and keep public Tamil voices."""
+    headers = {"X-API-Key": key, "Cartesia-Version": CARTESIA_VERSION}
+    voices = []
+    tamil = []
+    cursor = None
+    pages = 0
+    while pages < 40 and len(tamil) < limit:
+        pages += 1
+        url = f"{CARTESIA_BASE}/voices?limit=100"
+        if cursor:
+            url += "&starting_after=" + cursor
+        status, body = http("GET", url, headers=headers)
+        if status != 200:
+            sys.exit(f"Cartesia /voices failed (HTTP {status}): {clip(body.decode('utf-8', 'replace'), 300)}")
+        data = json.loads(body)
+        if isinstance(data, dict):
+            batch = data.get("data")
+            if batch is None:
+                batch = data.get("voices")
+            if batch is None and isinstance(data.get("id"), str):
+                batch = [data]
+            cursor = data.get("next_page") or None
+            has_more = bool(data.get("has_more")) and bool(cursor)
+        elif isinstance(data, list):
+            batch = data
+            cursor = None
+            has_more = False
+        else:
+            batch = []
+            cursor = None
+            has_more = False
+        if not isinstance(batch, list):
+            batch = []
+        for v in batch:
+            if not isinstance(v, dict):
+                continue
+            voices.append(v)
+            lang = str(v.get("language", "")).lower()
+            public = v.get("is_public", True)
+            status_ok = v.get("status", "active") == "active"
+            if lang in {"ta", "tamil"} and public and status_ok:
+                tamil.append(v)
+                if len(tamil) >= limit:
+                    break
+        if not has_more:
+            break
+    print(f"Cartesia catalog: {len(voices)} voices over {pages} page(s), {len(tamil)} public Tamil voices")
     if not tamil:
-        langs = sorted({str(v.get('language', '?')) for v in voices})
+        langs = sorted({str(v.get("language", "?")) for v in voices})
         sys.exit(
             "No public Tamil voices found in the catalog.\n"
             f"Languages present: {', '.join(langs)}\n"
@@ -163,31 +197,34 @@ def cartesia_voices(key, limit):
     return tamil[:limit]
 
 
-def cartesia_tts(key, model, voice_id, text, out_path):
-    """Synthesize to mp3 (fallback wav). Returns (path, error)."""
-    last = (0, b"")
-    for container in ("mp3", "wav"):
-        payload = {
-            "model_id": model,
-            "transcript": text,
-            "voice": {"mode": "id", "id": voice_id},
-            "output_format": {"container": container},
-        }
-        status, body = http(
-            "POST", f"{CARTESIA_BASE}/tts/bytes",
-            headers={
-                "X-API-Key": key,
-                "Cartesia-Version": CARTESIA_VERSION,
-                "Content-Type": "application/json",
-            },
-            data=json.dumps(payload).encode("utf-8"),
-        )
-        if status == 200 and body:
-            path = out_path.with_suffix("." + ("mp3" if container == "mp3" else "wav"))
-            path.write_bytes(body)
-            return path, None
-        last = (status, body)
-    return None, f"HTTP {last[0]}: {clip(last[1].decode('utf-8', 'replace'), 300)}"
+def cartesia_tts(key, model, voice_id, text, out_path, language=None):
+    """Synthesize 24 kHz PCM wav. Returns (path, error)."""
+    payload = {
+        "model_id": model,
+        "transcript": text,
+        "voice": {"mode": "id", "id": voice_id},
+        "output_format": {
+            "container": "wav",
+            "encoding": "pcm_s16le",
+            "sample_rate": 24000,
+        },
+    }
+    if language:
+        payload["language"] = language
+    status, body = http(
+        "POST", f"{CARTESIA_BASE}/tts/bytes",
+        headers={
+            "X-API-Key": key,
+            "Cartesia-Version": CARTESIA_VERSION,
+            "Content-Type": "application/json",
+        },
+        data=json.dumps(payload).encode("utf-8"),
+    )
+    if status == 200 and body:
+        path = out_path.with_suffix(".wav")
+        path.write_bytes(body)
+        return path, None
+    return None, f"HTTP {status}: {clip(body.decode('utf-8', 'replace'), 300)}"
 
 
 def deepgram_stt(key, audio_path, language):
@@ -242,7 +279,8 @@ def main():
         vid, vname = voice["id"], voice.get("name", "?")
         for mode, text in SAMPLES.items():
             audio_path = AUDIO / f"{mode}__{vname.replace(' ', '_')}"
-            path, err = cartesia_tts(keys["cartesia"], args.model, vid, text, audio_path)
+            spoken = "ta" if mode.startswith("ta") else "en"
+            path, err = cartesia_tts(keys["cartesia"], args.model, vid, text, audio_path, spoken)
             if err:
                 print(f"  TTS FAIL  [{mode}/{vname}]: {err}")
                 rows.append((mode, vname, "tts", None, "", err))
